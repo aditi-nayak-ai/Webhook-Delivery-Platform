@@ -1,0 +1,7 @@
+services:
+  web:
+    environment:
+      DJANGO_SETTINGS_MODULE: core.benchmark_settings
+  worker:
+    environment:
+      DJANGO_SETTINGS_MODULE: core.benchmark_settings
