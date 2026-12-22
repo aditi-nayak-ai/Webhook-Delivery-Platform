@@ -1,0 +1,10 @@
+﻿services:
+  - type: web
+    name: webhook-benchmark-receiver
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall benchmarks/receiver.py
+    startCommand: python benchmarks/receiver.py
+    envVars:
+      - key: BENCHMARK_LOG_TOKEN
+        sync: false
