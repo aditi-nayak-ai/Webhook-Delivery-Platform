@@ -178,8 +178,7 @@ docker compose exec web python manage.py test --noinput
 Overall statement coverage is **96%** (869 of 903 statements). This total includes test files and migrations. `core/safe_http.py` is at 94%.
  
 ```bash
-docker compose exec web coverage run manage.py test
-docker compose exec web coverage report
+docker compose exec web python manage.py createsuperuser
 ```
  
 **Coverage report showing 96 percent** <img width="857" height="841" alt="code-coverage-96-percent" src="https://github.com/user-attachments/assets/99ea0b19-8e16-417c-9392-e75c366816ab" />
