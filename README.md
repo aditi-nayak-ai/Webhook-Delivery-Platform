@@ -4,8 +4,6 @@ A production-grade **event-driven backend system** built with Django that enable
 
 This system mimics real-world architectures used in platforms like Stripe and GitHub for handling asynchronous event notifications.
 
----
-
 ## 📌 Overview
 
 The Webhook Delivery Platform allows clients to:
