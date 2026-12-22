@@ -109,6 +109,9 @@ Then set these values in `.env`:
 | `SECRET_KEY` | Django secret key | a long random string |
 | `DATABASE_URL` | PostgreSQL connection string | `postgresql://USER:PASSWORD@db:5432/DB_NAME` |
 | `REDIS_URL` | Redis connection string | `redis://redis:6379/0` |
+| `POSTGRES_DB` | PostgreSQL database name | `webhook_platform` |
+| `POSTGRES_USER` | PostgreSQL username | `webhook_platform` |
+| `POSTGRES_PASSWORD` | PostgreSQL password | `webhook_platform` |
  
 Generate a secret key with:
  
@@ -124,12 +127,11 @@ The hostnames `db` and `redis` refer to Docker Compose services. Never commit `.
 docker compose up --build
 ```
  
-### 4. Apply migrations and create an admin user
+### 4. Create an admin user
  
-In a second terminal:
+After the services are running, open a second terminal:
  
 ```bash
-docker compose exec web python manage.py migrate
 docker compose exec web python manage.py createsuperuser
 ```
  
@@ -171,15 +173,10 @@ All 54 tests pass using Django's test runner. Ruff lint checks also pass.
 docker compose exec web python manage.py test --noinput
 ```
  **54 automated tests passing** <img width="1555" height="237" alt="automated-tests-54-passed" src="https://github.com/user-attachments/assets/8ca6492c-e48b-4393-852b-e4078d8e609a" />
-
  
 ### Code Coverage
  
 Overall statement coverage is **96%** (869 of 903 statements). This total includes test files and migrations. `core/safe_http.py` is at 94%.
- 
-```bash
-docker compose exec web python manage.py createsuperuser
-```
  
 **Coverage report showing 96 percent** <img width="857" height="841" alt="code-coverage-96-percent" src="https://github.com/user-attachments/assets/99ea0b19-8e16-417c-9392-e75c366816ab" />
 
@@ -199,7 +196,6 @@ docker compose exec web python manage.py createsuperuser
 The average is well above the median mainly because of two slow requests at the end of the run (1.4 s and 2.0 s).
  
 **Latency results for 50 API requests** <img width="1527" height="895" alt="api-benchmark-50-requests" src="https://github.com/user-attachments/assets/44ab2e3b-4525-4edd-9966-1e5ca7af929d" />
-
  
 ### End-to-End Delivery Reliability
  
