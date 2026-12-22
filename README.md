@@ -81,12 +81,50 @@ flowchart TD
  
 ### Installation
  
+### 1. Clone the repository
+ 
 ```bash
-git clone https://github.com/aditi-nayak-ai/Webhook-Delivery-Platform.git
-cd Webhook-Delivery-Platform
+git clone https://github.com/your-username/webhook-platform.git
 cd webhook-platform
+```
+ 
+### 2. Configure environment variables
+ 
+Create a `.env` file from the example:
+ 
+```bash
+cp .env.example .env
+```
+ 
+On Windows PowerShell:
+ 
+```powershell
+Copy-Item .env.example .env
+```
+ 
+Then set these values in `.env`:
+ 
+| Variable | Description | Example |
+|---|---|---|
+| `SECRET_KEY` | Django secret key | a long random string |
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://USER:PASSWORD@db:5432/DB_NAME` |
+| `REDIS_URL` | Redis connection string | `redis://redis:6379/0` |
+ 
+Generate a secret key with:
+ 
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+ 
+The hostnames `db` and `redis` refer to Docker Compose services. Never commit `.env` to version control.
+ 
+### 3. Start the services
+ 
+```bash
 docker compose up --build
 ```
+ 
+### 4. Apply migrations and create an admin user
  
 In a second terminal:
  
