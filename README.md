@@ -82,7 +82,8 @@ flowchart TD
 ### Installation
  
 ```bash
-git clone https://github.com/your-username/webhook-platform.git
+git clone https://github.com/aditi-nayak-ai/Webhook-Delivery-Platform.git
+cd Webhook-Delivery-Platform
 cd webhook-platform
 docker compose up --build
 ```
@@ -206,5 +207,13 @@ This includes client-to-API ingress, queueing, worker processing and network tim
 - Monitoring and alerting
  
 ## Author
- 
-**Aditi Nayak**
+
+**Aditi Nayak** — Software Developer | Python Backend Developer
+
+B.Tech Computer Science graduate (2025) interested in backend engineering, API development, and building secure, reliable software systems.
+
+**Technical interests:** Python, Django REST Framework, FastAPI, PostgreSQL, Redis, Docker, REST APIs, and backend system design.
+
+- GitHub: [aditi-nayak-ai](https://github.com/aditi-nayak-ai)
+- LinkedIn: [Aditi Nayak](https://linkedin.com/in/aditinayak)
+- Portfolio: [View Portfolio](https://aditi-nayak-ai.github.io/Portfolio)
