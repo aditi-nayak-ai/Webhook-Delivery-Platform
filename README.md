@@ -84,8 +84,8 @@ flowchart TD
 ### 1. Clone the repository
  
 ```bash
-git clone https://github.com/your-username/webhook-platform.git
-cd webhook-platform
+git clone https://github.com/aditi-nayak-ai/Webhook-Delivery-Platform.git
+cd Webhook-Delivery-Platform
 ```
  
 ### 2. Configure environment variables
