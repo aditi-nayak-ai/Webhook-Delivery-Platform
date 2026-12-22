@@ -180,6 +180,62 @@ Trigger Event
 }
 ```
 
+## 📊 Testing & Performance Benchmarks
+
+### Automated Quality Checks
+
+- **54 automated tests passed** using Django's test suite.
+- **97% overall statement coverage** across 898 statements.
+- **100% statement coverage** for `core/safe_http.py`.
+- Ruff lint checks passed.
+
+### API Benchmark
+
+A separate API-only benchmark was run with 50 sequential requests. These figures measure event-creation API performance, not end-to-end webhook delivery.
+
+| Metric | Result |
+|---|---:|
+| Requests | 50 |
+| Successful requests | 50 |
+| Errors | 0 |
+| Average latency | 149.48 ms |
+| Median latency (P50) | 64.91 ms |
+| P95 latency | 266.06 ms |
+| Throughput | 6.63 requests/sec |
+
+### End-to-End Delivery Reliability
+
+End-to-end tests used the deployed Django API, Celery worker, Redis broker, PostgreSQL database, and HTTPS benchmark receiver. Results below are from separate test runs; sample sizes are intentionally shown.
+
+| Scenario | Events accepted | Successful deliveries | Failed deliveries | Total attempts | Average attempts |
+|---|---:|---:|---:|---:|---:|
+| Successful receiver (`ok`) | 9/10 | 9 | 0 | 9 | 1.00 |
+| Transient failure then recovery (`flaky`) | 5/5 | 5 | 0 | 10 | 2.00 |
+| Persistent server failure (`fail`) | 3/3 | 0 | 3 | 12 | 4.00 |
+
+**Retry behaviour verified**
+
+- **Transient failure recovery:** all 5 deliveries recovered after the receiver's initial failure (100% recovery in this test run).
+- **Retry exhaustion:** all 3 persistently failing deliveries reached the final failed state after 4 attempts each (1 initial attempt + 3 retries).
+- **Successful delivery:** all 9 observed deliveries reached the receiver successfully. One of the 10 event-publish requests encountered a client-side SSL connection error, so this result is 9/9 observed deliveries—not 10/10 requested events.
+
+### End-to-End Latency
+
+For the successful-delivery run, publish-to-first-receiver latency was measured for 9 deliveries:
+
+| Metric | Result |
+|---|---:|
+| P50 | 7,630.21 ms |
+| P95 | 14,448.80 ms |
+| P99 | 15,211.76 ms |
+| Maximum | 15,402.51 ms |
+
+This is the elapsed time from event publishing to the receiver's first observed request. It includes client-to-API ingress, queueing, worker processing, and network time; it is **not** isolated Celery worker execution latency. These measurements came from a small sample on a free-tier deployment and should not be interpreted as a production capacity or latency guarantee.
+
+The API-only benchmark and end-to-end measurements use different test runs and workloads; they should not be compared as equivalent latency measurements.
+
+---
+
 ### 📈 Future Enhancements
 - Dead Letter Queue (DLQ)
 - Webhook retry dashboard
