@@ -11,3 +11,5 @@ django-cors-headers
 requests>=2.32.2,<3.0
 whitenoise
 cryptography>=42.0
+
+packaging>=24.0
