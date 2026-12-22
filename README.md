@@ -131,8 +131,8 @@ All 54 tests pass using Django's test runner. Ruff lint checks also pass.
 ```bash
 docker compose exec web python manage.py test --noinput
 ```
- 
-![54 automated tests passing](docs/screenshots/automated-tests-54-passed.png)
+ **54 automated tests passing** <img width="1555" height="237" alt="automated-tests-54-passed" src="https://github.com/user-attachments/assets/8ca6492c-e48b-4393-852b-e4078d8e609a" />
+
  
 ### Code Coverage
  
@@ -143,8 +143,8 @@ docker compose exec web coverage run manage.py test
 docker compose exec web coverage report
 ```
  
-![Coverage report showing 96 percent](docs/screenshots/code-coverage-96-percent.png)
- 
+**Coverage report showing 96 percent** <img width="857" height="841" alt="code-coverage-96-percent" src="https://github.com/user-attachments/assets/99ea0b19-8e16-417c-9392-e75c366816ab" />
+
 ### API Benchmark
  
 50 sequential event-creation requests. This measures API performance only, not end-to-end delivery.
@@ -160,7 +160,8 @@ docker compose exec web coverage report
  
 The average is well above the median mainly because of two slow requests at the end of the run (1.4 s and 2.0 s).
  
-![Latency results for 50 API requests](docs/screenshots/api-benchmark-50-requests.png)
+**Latency results for 50 API requests** <img width="1527" height="895" alt="api-benchmark-50-requests" src="https://github.com/user-attachments/assets/44ab2e3b-4525-4edd-9966-1e5ca7af929d" />
+
  
 ### End-to-End Delivery Reliability
  
@@ -186,7 +187,7 @@ Time from event publishing to the receiver's first observed request, across 9 de
  
 This includes client-to-API ingress, queueing, worker processing and network time, so it is not isolated worker latency. With a small sample on a free-tier deployment, it is not a capacity or latency guarantee.
  
-![End-to-end dispatch latency output](docs/screenshots/e2e-dispatch-latency.png)
+**End-to-end dispatch latency output** <img width="1876" height="82" alt="e2e-dispatch-latency" src="https://github.com/user-attachments/assets/2cae46fd-5a65-401c-96bf-d14fbacadef0" />
  
 ## Application Screenshots
  
