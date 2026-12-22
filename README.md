@@ -148,7 +148,7 @@ docker compose exec web python manage.py createsuperuser
 {
   "url": "https://example.com/webhook",
   "event_type": "payment.success",
-  "secret": "mysecret"
+  "secret": "my-local-test-secret-123"
 }
 ```
  
